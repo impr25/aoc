@@ -1,5 +1,6 @@
 mod aoc_2015;
 mod aoc_2024;
+mod aoc_2026;
 
 use std::env;
 use std::fs;
@@ -54,6 +55,7 @@ fn main() {
     match year.as_str() {
         "2015" => aoc_2015::run(&day_padded, &file_path),
         "2024" => aoc_2024::run(&day_padded, &file_path),
+        "2026" => aoc_2026::run(&day_padded, &file_path),
         _ => eprintln!("Year {} not implemented", year),
     }
 }
