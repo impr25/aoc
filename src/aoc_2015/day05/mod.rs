@@ -14,12 +14,7 @@ fn vowel_check(str_b: &str) -> bool{
             _ => continue,
         }
     }
-    if num_vowel>2{
-        return true;
-    }
-    else {
-        return false;
-    }
+    num_vowel>2
 }
 
 fn double_check(str_b: &str) -> bool{
@@ -33,36 +28,27 @@ fn double_check(str_b: &str) -> bool{
             continue;
         }
     }
-    return false;
+    false
 }
 
 fn restricted_set_check(str_b: &str) -> bool{
-    if str_b.contains("ab") | str_b.contains("cd") 
-    | str_b.contains("pq") | str_b.contains("xy"){
-        return true;
-    }
-    else {
-        return false;
-    }
+    str_b.contains("ab") | str_b.contains("cd") 
+    | str_b.contains("pq") | str_b.contains("xy")
 }
 
 fn part2_check1(str_b: &str) -> bool{
 
-    for (ind,_) in str_b.chars().enumerate() {
-        if ind == str_b.len()-2{
-            break;
-        }
-        else {
-            let slice = &str_b[ind..ind+2];
-            if str_b[ind+2..].contains(slice){
+    let mut chars = str_b.char_indices().peekable();
+    while let Some((start, _)) = chars.next() {
+        if let Some(&(second_index, second_char)) = chars.peek() {
+            let end = second_index + second_char.len_utf8();
+            let pair = &str_b[start..end];
+            if str_b[end..].contains(pair) {
                 return true;
-            }
-            else {
-                continue;
             }
         }
     }
-    return false;
+    false
 }
 
 fn part2_check2(str_b: &str) -> bool{
@@ -77,7 +63,7 @@ fn part2_check2(str_b: &str) -> bool{
             prev2 = char;
         }
     }
-    return false
+    false
 }
 pub fn run(file_path: &str) {
 
